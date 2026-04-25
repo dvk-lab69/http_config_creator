@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VPN Configuration Generator
+
+A modern, fast, and secure web application that generates robust VPN configurations (Xray JSON, URIs, and QR Codes) for HTTP and SOCKS5 proxies. Built with Next.js, React, and Tailwind CSS.
+
+## Overview
+
+This tool simplifies the process of securely routing internet traffic through raw HTTP or SOCKS5 proxies by generating fully compatible configurations for popular VPN clients like **V2Box**, **Streisand**, and **v2rayNG**. 
+
+Instead of manually configuring routing rules and DNS settings, users can input their proxy credentials (IP, Port, Username, Password) to instantly receive an optimized Xray configuration file.
+
+## Features
+
+- **Local Execution:** 100% of the data processing happens locally in the browser. No proxy credentials are sent to any external server.
+- **Xray JSON Generation:** Generates optimized Xray configurations that prevent UDP-timeout issues and configure custom DNS resolution.
+- **URI & QR Code Support:** Easily share connections across devices using base64-encoded standard proxy URIs or auto-generated QR codes.
+- **Dynamic UI:** A responsive, animated, glassmorphism-styled interface built with Tailwind CSS.
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS + Custom CSS Variables
+- **Components:** React (Hooks, State Management)
+- **Utilities:** `qrcode.react` for rendering client-side SVGs
 
 ## Getting Started
 
-First, run the development server:
+### Installation
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd Streisand-config-generator
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Learn More
+### Usage
 
-To learn more about Next.js, take a look at the following resources:
+1. Select your Proxy Type (HTTP or SOCKS5).
+2. Enter the host IP, Port, and your authentication credentials.
+3. Click "Generate Configuration".
+4. Use the recommended JSON config file method (best for clients like V2Box) or scan the QR code.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Why this project?
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project was specifically created to solve a unique challenge: securely deploying and using standard **HTTP protocol proxies** as a full system-wide VPN on mobile devices. 
 
-## Deploy on Vercel
+While many clients exist, **Streisand** proved to be the superior choice among all VPN configurators and proxy clients due to its excellent, native support for wrapping the HTTP protocol within robust routing rules. This generator bridges the gap by automatically packaging your raw HTTP (or SOCKS5) credentials into an optimized Xray JSON configuration that Streisand can seamlessly import and run as a full-tunnel VPN, complete with proper inbound/outbound rules, DNS leak protection, and UDP handling.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source and available for personal or educational use.
